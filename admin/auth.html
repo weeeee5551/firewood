@@ -3,21 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <title>Logging in…</title>
-<style>body{font-family:sans-serif;text-align:center;padding-top:40vh;color:#666}pre{text-align:left;max-width:640px;margin:24px auto;font-size:12px;white-space:pre-wrap}</style>
+<style>body{font-family:sans-serif;text-align:center;padding-top:40vh;color:#666}</style>
 </head>
 <body>
 <p>Logging you in, please wait...</p>
-<pre id="diag">starting...</pre>
 <script>
 (function () {
-  var diag = document.getElementById('diag');
-  function log(msg) { diag.textContent += '\n' + msg; }
   var hash = window.location.hash.slice(1);
   var params = new URLSearchParams(hash);
   var token = params.get('token');
   var provider = params.get('provider') || 'github';
-  log('has token: ' + !!token);
-  log('opener: ' + (window.opener ? 'yes' : 'no'));
   if (!token) {
     document.body.innerHTML = '<p>Missing token. Please close this window and try again.</p>';
     return;
@@ -26,13 +21,9 @@
   function sendToken() {
     if (window.opener) {
       window.opener.postMessage('authorization:' + provider + ':success:' + payload, '*');
-      log('sent token message');
-    } else {
-      log('cannot send: no opener');
     }
   }
   function receiveMessage(e) {
-    log('got message: ' + e.data + ' from ' + e.origin);
     if (e.origin && e.origin.indexOf('http') === 0) {
       sendToken();
       window.removeEventListener('message', receiveMessage, false);
@@ -41,7 +32,6 @@
   window.addEventListener('message', receiveMessage, false);
   if (window.opener) {
     window.opener.postMessage('authorizing:' + provider, '*');
-    log('sent authorizing ping');
   }
   setTimeout(sendToken, 800);
 })();
