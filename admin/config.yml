@@ -1,0 +1,52 @@
+# Decap CMS 配置文件（后台管理）
+#
+# 【重要】登录需要 OAuth 网关，现在先留空占位：
+# 后续部署时，把下面 backend 里的 base_url 填成 Cloudflare Worker 网关地址
+# （形如 https://<你的 Worker 子域名>.workers.dev），
+# 再把 auth_endpoint 设为 auth。
+# 不要在这里编一个假地址——填了假地址，登录会直接失败。
+# 网关搭好之前，后台登录是不可用的，这是正常的。
+#
+# 说明：
+# - backend.name 用 github：登录用 GitHub 账号，只有仓库有写权限的人能进后台。
+# - 文章和项目都以 Markdown 文件形式保存在仓库里，发布后网站自动更新。
+
+backend:
+  name: github
+  repo: weeeee5551/firewood
+  branch: main
+  # base_url: https://<你的 Cloudflare Worker 网关地址>
+  # auth_endpoint: auth
+
+# 网站地址（后台左上角显示）
+site_url: https://208168.xyz
+display_url: https://208168.xyz
+locale: zh_Hans
+
+# 上传的图片存在仓库的这个目录
+media_folder: content/uploads
+public_folder: /content/uploads
+
+collections:
+  - name: posts
+    label: 博客文章
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime }
+      - { label: 摘要, name: excerpt, widget: text, required: false }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: projects
+    label: 项目
+    folder: content/projects
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: 名称, name: title, widget: string }
+      - { label: 一句话介绍, name: intro, widget: string }
+      - { label: 标签, name: tags, widget: list, required: false }
+      - { label: 状态, name: status, widget: select, options: [进行中, 已完成, 已发布] }
+      - { label: 链接, name: link, widget: string, required: false }
