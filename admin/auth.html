@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Logging in…</title>
+<style>body{font-family:sans-serif;text-align:center;padding-top:40vh;color:#666}</style>
+</head>
+<body>
+<p>Logging you in, please wait...</p>
+<script>
+(function () {
+  var hash = window.location.hash.slice(1);
+  var params = new URLSearchParams(hash);
+  var token = params.get('token');
+  var provider = params.get('provider') || 'github';
+  if (!token) {
+    document.body.innerHTML = '<p>Missing token. Please close this window and try again.</p>';
+    return;
+  }
+  function send() {
+    if (window.opener) {
+      window.opener.postMessage('authorizing:' + provider, '*');
+    }
+  }
+  window.addEventListener('message', function (event) {
+    if (event.data === 'authorizing:' + provider && window.opener) {
+      window.opener.postMessage(
+        'authorization:' + provider + ':success:' + JSON.stringify({ token: token, provider: provider }),
+        '*'
+      );
+    }
+  });
+  send();
+  setTimeout(send, 800);
+})();
+</script>
+</body>
+</html>
