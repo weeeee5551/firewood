@@ -6,27 +6,22 @@
 # 再把 auth_endpoint 设为 auth。
 # 不要在这里编一个假地址——填了假地址，登录会直接失败。
 # 网关搭好之前，后台登录是不可用的，这是正常的。
-#
 # 说明：
 # - backend.name 用 github：登录用 GitHub 账号，只有仓库有写权限的人能进后台。
 # - 文章和项目都以 Markdown 文件形式保存在仓库里，发布后网站自动更新。
-
 backend:
   name: github
   repo: weeeee5551/firewood
   branch: main
-  base_url: https://uajpehehwmiyklmsrcqy.supabase.co/functions/v1/decap-proxy
-  auth_endpoint: auth
-
+  base_url: https://208168.xyz/admin
+  auth_endpoint: login.html
 # 网站地址（后台左上角显示）
 site_url: https://208168.xyz
 display_url: https://208168.xyz
 locale: zh_Hans
-
 # 上传的图片存在仓库的这个目录
 media_folder: content/uploads
 public_folder: /content/uploads
-
 collections:
   - name: posts
     label: 博客文章
@@ -38,7 +33,6 @@ collections:
       - { label: 日期, name: date, widget: datetime }
       - { label: 摘要, name: excerpt, widget: text, required: false }
       - { label: 正文, name: body, widget: markdown }
-
   - name: projects
     label: 项目
     folder: content/projects
