@@ -17,21 +17,23 @@
     document.body.innerHTML = '<p>Missing token. Please close this window and try again.</p>';
     return;
   }
-  function send() {
+  var payload = JSON.stringify({ token: token, provider: provider });
+  function sendToken() {
     if (window.opener) {
-      window.opener.postMessage('authorizing:' + provider, '*');
+      window.opener.postMessage('authorization:' + provider + ':success:' + payload, '*');
     }
   }
-  window.addEventListener('message', function (event) {
-    if (event.data === 'authorizing:' + provider && window.opener) {
-      window.opener.postMessage(
-        'authorization:' + provider + ':success:' + JSON.stringify({ token: token, provider: provider }),
-        '*'
-      );
+  function receiveMessage(e) {
+    if (e.origin && e.origin.indexOf('http') === 0) {
+      sendToken();
+      window.removeEventListener('message', receiveMessage, false);
     }
-  });
-  send();
-  setTimeout(send, 800);
+  }
+  window.addEventListener('message', receiveMessage, false);
+  if (window.opener) {
+    window.opener.postMessage('authorizing:' + provider, '*');
+  }
+  setTimeout(sendToken, 800);
 })();
 </script>
 </body>
