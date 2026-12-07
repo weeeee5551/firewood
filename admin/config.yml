@@ -15,8 +15,8 @@ backend:
   name: github
   repo: weeeee5551/firewood
   branch: main
-    base_url: https://uajpehehwmiyklmsrcqy.supabase.co/functions/v1/decap-proxy
-    auth_endpoint: auth
+  base_url: https://uajpehehwmiyklmsrcqy.supabase.co/functions/v1/decap-proxy
+  auth_endpoint: auth
 
 # 网站地址（后台左上角显示）
 site_url: https://208168.xyz
